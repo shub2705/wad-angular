@@ -1,0 +1,36 @@
+<div class="page-center">
+    <div class="login-wrapper">
+  
+      <!-- LOGIN CARD -->
+      <div class="login-card">
+        <h2>Login</h2>
+  
+        <form #loginForm="ngForm" (ngSubmit)="loginUser(loginForm.value)">
+          
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" ngModel required>
+          </div>
+  
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" ngModel required>
+          </div>
+  
+          <div class="error" *ngIf="error">{{ error }}</div>
+  
+          <button type="submit">Login</button>
+        </form>
+      </div>
+  
+      <!-- USER DATA BELOW LOGIN CARD -->
+      <div class="user-card" *ngIf="loggedInUser">
+        <h3>Logged In User</h3>
+  
+        <p><span>Username:</span> {{ loggedInUser.username }}</p>
+        <p><span>Email:</span> {{ loggedInUser.email }}</p>
+      </div>
+  
+    </div>
+  </div>
+  
